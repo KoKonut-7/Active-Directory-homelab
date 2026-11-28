@@ -25,9 +25,11 @@ An end-to-end, hands-on Active Directory (AD) security homelab built in Oracle V
 ### Virtual Machine Specifications
 
 | Hostname   | Role                                      | Operating System                        | IP Address           | RAM / CPU / Disk       |
-|            |                                           |                                         |                      |                        |
+
 | `DC01`     | Domain Controller (`vulnerablelab.local`) | Windows Server 2025 Standard Evaluation | `10.0.2.10` (Static) | 4 GB / 2 vCPU / 50 GB  |
+
 | `Client01` | Domain Workstation                        | Windows 11 Enterprise Evaluation        | `10.0.2.4` (DHCP)    | 4 GB / 2 vCPU / 65 GB  |
+
 | `kali`     | Attacker Machine                          | Kali Linux 2026.3 (VirtualBox VM)       | `10.0.2.5` (DHCP)    | 2 GB / 2 vCPU / ~80 GB |
 
 ---
@@ -57,12 +59,17 @@ An end-to-end, hands-on Active Directory (AD) security homelab built in Oracle V
 ## Attack Chain & MITRE ATT&CK Mapping
 
 | Stage                         | Technique                                          | Tools Used                                 | MITRE ATT&CK ID                                                                                                           | Status           |
-|                               |                                                    |                                            |                                                                                                                           |                  |
+
 | **Discovery**                 | Network Service & Host Discovery                   | Nmap                                       | [T1046](https://attack.mitre.org/techniques/T1046/)                                                                       | Complete         |
+
 | **Credential Access**         | LLMNR / NBT-NS / mDNS Poisoning & Offline Cracking | Responder, Hashcat                         | [T1557.001](https://attack.mitre.org/techniques/T1557/001/) / [T1110.002](https://attack.mitre.org/techniques/T1110/002/) | Complete         |
+
 | **Discovery**                 | Active Directory Account & Trust Enumeration       | BloodHound CE, `bloodhound-python`, Neo4j  | [T1087.002](https://attack.mitre.org/techniques/T1087/002/)                                                               | Complete         |
+
 | **Credential Access**         | Kerberoasting                                      | Impacket (`impacket-GetUserSPNs`), Hashcat | [T1558.003](https://attack.mitre.org/techniques/T1558/003/)                                                               | Complete         |
+
 | **Lateral Movement / PrivEsc**| AD ACL Abuse (`GenericAll`)                        | *TBD*                                      | [T1098](https://attack.mitre.org/techniques/T1098/)                                                                       | Work in Progress |
+
 | **Persistence**               | Golden Ticket                                      | *TBD*                                      | [T1558.001](https://attack.mitre.org/techniques/T1558/001/)                                                               | Work in Progress |
 
 ---
